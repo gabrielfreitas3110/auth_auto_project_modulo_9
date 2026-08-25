@@ -1,0 +1,96 @@
+### Listar produtos
+GET http://localhost:8080/api/produtos
+
+### Criar produto
+POST http://localhost:8080/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "Teclado mecanico",
+  "descricao": "Switch marrom, ABNT2",
+  "preco": 349.90,
+  "quantidade": 10
+}
+
+### Buscar por id
+GET http://localhost:8080/api/produtos/1
+
+### Atualizar
+PUT http://localhost:8080/api/produtos/1
+Content-Type: application/json
+
+{
+  "nome": "Teclado mecanico RGB",
+  "descricao": "Switch marrom, ABNT2, retroiluminado",
+  "preco": 429.90,
+  "quantidade": 7
+}
+
+### Deletar
+DELETE http://localhost:8080/api/produtos/1
+
+### Erro 404
+GET http://localhost:8080/api/produtos/9999
+
+### Erro 400 (validacao)
+POST http://localhost:8080/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "",
+  "preco": -5,
+  "quantidade": null
+}
+
+###############################################
+# USUARIOS
+###############################################
+
+### Listar usuarios (seed cria 2 usuarios)
+GET http://localhost:8080/api/usuarios
+
+### Criar usuario
+POST http://localhost:8080/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza",
+  "email": "maria@quickcoders.com",
+  "senha": "senha1234"
+}
+
+### Criar outro usuario
+POST http://localhost:8080/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Joao Admin",
+  "email": "joao@quickcoders.com",
+  "senha": "senha1234"
+}
+
+### Buscar usuario por id
+GET http://localhost:8080/api/usuarios/1
+
+### Atualizar usuario
+PUT http://localhost:8080/api/usuarios/1
+Content-Type: application/json
+
+{
+  "nome": "Admin Renomeado",
+  "email": "admin@quickcoders.com",
+  "senha": "novasenha123"
+}
+
+### Deletar usuario
+DELETE http://localhost:8080/api/usuarios/3
+
+### Erro 409 (email repetido)
+POST http://localhost:8080/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Clone",
+  "email": "admin@quickcoders.com",
+  "senha": "senha1234"
+}

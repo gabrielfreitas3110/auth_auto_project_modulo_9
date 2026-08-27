@@ -7,6 +7,7 @@ import com.quickcoders.auth_auto_project_modulo_9.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,7 +22,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/usuarios")
+@RequestMapping("/api/usuario")
 public class UserController {
 
     private final UserService service;
@@ -41,6 +42,7 @@ public class UserController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponse> criar(@Valid @RequestBody UserRequest request) {
         UserResponse criado = service.criar(request);
         return ResponseEntity
@@ -49,6 +51,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public UserResponse atualizar(@PathVariable Long id, @Valid @RequestBody UserRequestUpdate request) {
         return service.atualizar(id, request);
     }

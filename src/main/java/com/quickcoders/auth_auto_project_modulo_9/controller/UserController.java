@@ -1,6 +1,7 @@
 package com.quickcoders.auth_auto_project_modulo_9.controller;
 
 import com.quickcoders.auth_auto_project_modulo_9.dto.UserRequest;
+import com.quickcoders.auth_auto_project_modulo_9.dto.UserRequestUpdate;
 import com.quickcoders.auth_auto_project_modulo_9.dto.UserResponse;
 import com.quickcoders.auth_auto_project_modulo_9.service.UserService;
 import jakarta.validation.Valid;
@@ -48,7 +49,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public UserResponse atualizar(@PathVariable Long id, @Valid @RequestBody UserRequest request) {
+    public UserResponse atualizar(@PathVariable Long id, @Valid @RequestBody UserRequestUpdate request) {
         return service.atualizar(id, request);
     }
 
